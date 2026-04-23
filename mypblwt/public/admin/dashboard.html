@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Kitchen – Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Admin Dashboard</h1>
+    <p class="subtitle">Live orders & analytics</p>
+  </header>
+
+  <main class="container">
+    <section class="analytics">
+      <h2 class="section-title">Analytics</h2>
+      <div class="stats-grid">
+        <div class="stat-card" id="total-orders">Total Orders: 0</div>
+        <div class="stat-card" id="total-revenue">Revenue: ₹0</div>
+        <div class="stat-card" id="most-ordered">Most Ordered: N/A</div>
+        <div class="stat-card" id="orders-per-category">Orders per Category: N/A</div>
+      </div>
+    </section>
+
+    <section class="live-orders">
+      <h2 class="section-title">Live Orders</h2>
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>User</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Pickup</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

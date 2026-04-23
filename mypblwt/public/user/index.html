@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Kitchen – Order Food</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="user/style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>My Kitchen – Smart Canteen</h1>
+    <p class="subtitle">Pre‑order your favourite meals</p>
+    <div id="user-header-info" class="user-header-info hidden">
+      Welcome, <span id="logged-in-name"></span> | <a href="#" id="logout-btn" style="color: var(--accent-start);">Logout</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="login-section" class="login-section">
+      <h2 class="section-title">Login to Order</h2>
+      <form id="loginForm" class="order-form login-form-card">
+        <div class="form-group">
+          <label for="login-name">Name (for new users)</label>
+          <input type="text" id="login-name" />
+        </div>
+        <div class="form-group">
+          <label for="login-phone">Phone Number</label>
+          <input type="tel" id="login-phone" required />
+        </div>
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+    </section>
+
+    <div id="app-section" class="hidden">
+      <section id="active-orders-section" class="active-orders hidden">
+        <h2 class="section-title">My Orders (History & Live Status)</h2>
+        <div id="active-orders-container"></div>
+      </section>
+
+      <section id="menu-section">
+      <h2 class="section-title">Menu</h2>
+      <div id="menu" class="menu-grid"></div>
+    </section>
+
+    <section id="order-section" class="order-form">
+      <h2 class="section-title">Place Order</h2>
+      <form id="orderForm">
+        <div class="form-group">
+          <label>Pick‑up Time</label>
+          <select id="pickupTime" required>
+            <option value="10:00-10:30">10:00‑10:30</option>
+            <option value="10:30-11:00">10:30‑11:00</option>
+            <option value="11:00-11:30">11:00‑11:30</option>
+            <option value="11:30-12:00">11:30‑12:00</option>
+          </select>
+        </div>
+        <div id="selected-items" class="selected-items"></div>
+        <div class="total-price">Total: ₹<span id="total">0</span></div>
+        <button type="submit" class="btn-primary">Confirm Order</button>
+      </form>
+    <div id="order-details" class="order-details hidden"></div>
+    </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="user/app.js"></script>
+</body>
+</html>
